@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kniffel">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<title>Kniffel</title>
+<meta name="claude:search" content="Kniffel (Yahtzee) für zwei Spieler am selben iPad. Das iPad liegt flach zwischen beiden: jeder hat seinen eigenen Block auf seiner Seite, die Würfelschale dreht sich zum Spieler, der dran ist. Dunkle, ruhige Optik mit plastischen Würfeln, bedienbar mit Finger oder Stift.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#10151f;--panel:#182030;--line:#2a3448;--ink:#eef2f8;--mute:#8a96ad;--p0:#ff7a50;--p1:#46c2ff;--die:#fbf7ef;--pip:#1b2230}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font:16px/1.3 Outfit,system-ui,sans-serif;overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#app{height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);gap:1.2vmin;padding:max(1.2vmin,env(safe-area-inset-top)) max(1.4vmin,env(safe-area-inset-right)) max(1.2vmin,env(safe-area-inset-bottom)) max(1.4vmin,env(safe-area-inset-left))}
+.card{--c:var(--p0);display:grid;grid-template-columns:minmax(0,1fr) clamp(120px,17vw,220px);gap:1.2vmin;background:var(--panel);border-radius:2vmin;padding:1.2vmin;border:2px solid transparent;transition:opacity .4s,border-color .4s,transform .6s}
+.card.pl1{--c:var(--p1)}
+.flat .card.pl1{transform:rotate(180deg)}
+.card.on{border-color:var(--c)}
+.card.off{opacity:.55}
+.cells{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:.8vmin}
+.cell.bon{border-style:solid;background:#0e1420}.cell.bon .v{font-size:clamp(15px,2.9vmin,32px)}.cell.bon.ok{background:var(--c);border-color:var(--c)}.cell.bon.ok .l,.cell.bon.ok .v,.cell.bon.ok .h{color:#10151f}.cell.bon.miss .v{color:var(--mute)}
+.cell{position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:center;border-radius:1.4vmin;background:#121a28;border:1.5px solid var(--line);padding:.9vmin .3vmin;text-align:center;transition:background .2s,border-color .2s,transform .15s}
+.cell:nth-child(8){margin-left:1vmin}
+.cell .l{font-size:clamp(11px,1.45vmin,15px);font-weight:600;color:var(--mute);line-height:1.1}
+.cell .h{font-size:clamp(10px,1.2vmin,13px);color:#5f6b82}
+.cell .v{font-size:clamp(20px,4.4vmin,46px);font-weight:800;line-height:1}
+.cell.done{background:color-mix(in srgb,var(--c) 16%,#121a28);border-color:color-mix(in srgb,var(--c) 40%,var(--line))}
+.cell.done .l{color:var(--ink)}
+.cell.pot .v{color:color-mix(in srgb,var(--c) 75%,#fff);opacity:.75}
+.cell.pot.zero .v{color:var(--mute);opacity:.5}
+.cell.pot{border-style:dashed;border-color:color-mix(in srgb,var(--c) 50%,var(--line))}
+.cell.sel{background:var(--c);border:1.5px solid var(--c);transform:translateY(-.5vmin);box-shadow:0 1vmin 2vmin #0008}
+.cell.sel .l,.cell.sel .h,.cell.sel .v{color:#10151f;opacity:1}
+.cell.last{animation:pop .7s}
+@keyframes pop{30%{transform:scale(1.1)}}
+.side{display:flex;flex-direction:column;justify-content:space-between;gap:.6vmin;padding:.4vmin .6vmin}
+.name{font-weight:800;font-size:clamp(16px,2.4vmin,26px);color:var(--c);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tot{font-size:clamp(34px,7vmin,76px);font-weight:800;line-height:.95}
+.tot small{display:block;font-size:clamp(11px,1.4vmin,14px);color:var(--mute);font-weight:600}
+.bar{height:1.1vmin;min-height:7px;border-radius:9px;background:#0e1420;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--c);border-radius:9px;transition:width .5s}
+.up{font-size:clamp(11px,1.45vmin,15px);color:var(--mute)}
+.up b{color:var(--ink)}
+.ub{min-height:44px;border-radius:99px;background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--ink);font-weight:600;font-size:clamp(13px,1.7vmin,17px);padding:0 1.6vmin}
+@media (max-aspect-ratio:1/1){
+ .cells{grid-template-columns:repeat(7,minmax(0,1fr))}
+ .cell:nth-child(8){margin-left:0}
+ .card{grid-template-columns:minmax(0,1fr) clamp(100px,20vw,200px)}
+}
+</style>
+<div id="app" class="flat">
+<section class="card pl1" id="c1"></section>
+
+<style>
+#tray{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:1vmin;border-radius:3vmin;padding:1.4vmin 2vmin;background:radial-gradient(ellipse at 50% 40%,#1f3a34,#13231f 70%);box-shadow:inset 0 0 0 2px #24443c,inset 0 2vmin 5vmin #0006;transition:transform .7s cubic-bezier(.6,0,.3,1)}
+.flat #tray.p1{transform:rotate(180deg)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:2vmin}
+.who{font-weight:800;font-size:clamp(18px,3vmin,32px)}
+.who span{color:var(--c)}
+.round{color:#a8c0b8;font-size:clamp(13px,1.7vmin,18px)}
+#dice{display:flex;justify-content:center;align-items:center;gap:clamp(10px,2.6vmin,34px)}
+.die{--s:clamp(54px,13vmin,140px);width:var(--s);height:var(--s);border-radius:20%;background:linear-gradient(145deg,#fff 0%,var(--die) 45%,#ddd5c6 100%);box-shadow:0 .9vmin 0 #b9ae9a,0 1.6vmin 2.4vmin #0009,inset 0 .4vmin .3vmin #fff;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:calc(var(--s)*.15);flex:none;transition:transform .2s,box-shadow .2s;position:relative}
+.die i{width:62%;height:62%;margin:auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#4a5568,var(--pip) 70%);visibility:hidden}
+.die i.x{visibility:visible}
+.die.blank{background:#ffffff14;box-shadow:inset 0 0 0 2px #ffffff30}
+.die.held{transform:translateY(-1.6vmin);box-shadow:0 0 0 .6vmin var(--c),0 2.6vmin 3vmin #000a,inset 0 .4vmin .3vmin #fff}
+.die.held::after{content:"gehalten";position:absolute;left:50%;bottom:-3.6vmin;transform:translateX(-50%);font-size:clamp(11px,1.5vmin,15px);font-weight:600;color:var(--c)}
+.die.spin{animation:spin .55s cubic-bezier(.3,.6,.4,1)}
+@keyframes spin{0%{transform:rotate(-25deg) scale(.85)}40%{transform:rotate(200deg) translateY(-2vmin) scale(1.05)}100%{transform:rotate(360deg)}}
+.acts{display:flex;justify-content:space-between;align-items:center;gap:2vmin}
+#roll{background:var(--c);color:#10151f;font-weight:800;font-size:clamp(18px,2.8vmin,30px);padding:1.4vmin 4.5vmin;border-radius:99px;min-height:44px;box-shadow:0 .7vmin 0 color-mix(in srgb,var(--c) 55%,#000);transition:transform .1s,opacity .2s}
+#roll:active{transform:translateY(.4vmin);box-shadow:0 .3vmin 0 color-mix(in srgb,var(--c) 55%,#000)}
+#roll:disabled{opacity:.35}
+.pips{display:flex;gap:.8vmin;align-items:center;color:#a8c0b8;font-size:clamp(12px,1.6vmin,16px)}
+.pips b{width:1.6vmin;height:1.6vmin;min-width:10px;min-height:10px;border-radius:50%;background:var(--c)}
+.pips b.u{background:#ffffff22}
+.small{min-height:44px;padding:0 2vmin;border-radius:99px;background:#ffffff14;color:#cfe0da;font-size:clamp(13px,1.7vmin,17px);font-weight:600}
+.small:disabled{opacity:.3}
+#msg{text-align:center;color:#cfe0da;font-size:clamp(13px,1.8vmin,18px);margin:0;flex:1}
+</style>
+<section id="tray">
+ <div class="top"><div class="who" id="who"></div><div class="round" id="round"></div></div>
+ <div id="dice"></div>
+ <div class="acts">
+  <div style="display:flex;gap:1.2vmin;align-items:center"><button class="small" id="neu">Neues Spiel</button></div>
+  <p id="msg"></p>
+  <div style="display:flex;gap:2vmin;align-items:center"><div class="pips" id="pips"></div><button id="roll">Würfeln</button></div>
+ </div>
+</section>
+
+<section class="card pl0" id="c0"></section>
+</div>
+
+<style>
+.ov{position:fixed;inset:0;display:none;grid-template-rows:1fr auto 1fr;background:#0b0f17f2;z-index:9;padding:3vmin}
+.ov.show{display:grid}
+.half{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6vmin;text-align:center}
+.flat .ov .half.t,.ov.flat .half.t{transform:rotate(180deg)}
+.half h2{margin:0;font-size:clamp(30px,6vmin,64px);line-height:1.05}
+.half p{margin:0;color:var(--mute);font-size:clamp(14px,2vmin,20px)}
+.half input{font:inherit;font-size:clamp(18px,2.8vmin,28px);font-weight:600;text-align:center;background:var(--panel);color:var(--ink);border:2px solid var(--line);border-radius:1.6vmin;padding:1.4vmin 2vmin;width:min(80vw,420px)}
+.half input:focus{outline:none;border-color:var(--c)}
+.mid{display:flex;flex-wrap:wrap;gap:2vmin;justify-content:center;align-items:center;padding:2vmin}
+.big{background:#fff;color:#10151f;font-weight:800;font-size:clamp(18px,2.8vmin,28px);padding:1.6vmin 5vmin;border-radius:99px;min-height:48px}
+.chk{display:flex;gap:1vmin;align-items:center;color:#cfe0da;font-size:clamp(14px,1.9vmin,18px)}
+.chk input{width:24px;height:24px;accent-color:#fff}
+.res{font-size:clamp(56px,13vmin,140px);font-weight:800;line-height:.9}
+.logo{display:flex;gap:1vmin}
+.logo .die{--s:clamp(34px,6vmin,64px)}
+</style>
+<div class="ov show" id="start">
+ <div class="half t" style="--c:var(--p1)"><h2 style="color:var(--p1)">Kniffel</h2><p>Spieler 2 – dein Name</p><input id="n1" maxlength="14" placeholder="Spieler 2" autocomplete="off"><button class="big" id="go2" style="background:var(--p1)">Los geht’s</button></div>
+ <div class="mid"><label class="chk"><input type="checkbox" id="flat" checked> iPad liegt flach zwischen uns</label><button class="big" id="back" style="background:#ffffff22;color:#fff;display:none">Zurück zum Spiel</button><button class="big" id="go">Los geht’s</button></div>
+ <div class="half b" style="--c:var(--p0)"><input id="n0" maxlength="14" placeholder="Spieler 1" autocomplete="off"><p>Spieler 1 – dein Name · du beginnst</p><h2 style="color:var(--p0)">Kniffel</h2></div>
+</div>
+<div class="ov" id="end">
+ <div class="half t" id="e1" style="--c:var(--p1)"></div>
+ <div class="mid"><button class="big" id="eundo" style="background:#ffffff22;color:#fff">Letzten Eintrag zurück</button><button class="big" id="again">Revanche</button></div>
+ <div class="half b" id="e0" style="--c:var(--p0)"></div>
+</div>
+
+<script>
+{
+const K=[['1','Einser','nur 1er'],['2','Zweier','nur 2er'],['3','Dreier','nur 3er'],['4','Vierer','nur 4er'],['5','Fünfer','nur 5er'],['6','Sechser','nur 6er'],['k3','3er-Pasch','Summe'],['k4','4er-Pasch','Summe'],['fh','Full House','25'],['ks','Kl. Straße','30'],['gs','Gr. Straße','40'],['kn','Kniffel','50'],['ch','Chance','Summe']];
+const UP=['1','2','3','4','5','6'],LO=['k3','k4','fh','ks','gs','kn','ch'];
+const FACES={1:[4],2:[2,6],3:[2,4,6],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const fresh=(names,flat)=>({names,flat,cur:0,roll:0,dice:[1,1,1,1,1],held:[0,0,0,0,0],sc:[{},{}],sel:null,undo:null,last:null,started:true,over:false});
+let S=null,busy=false,pend=null;
+
+function calc(k,d){const c=[0,0,0,0,0,0,0];d.forEach(v=>c[v]++);const s=d.reduce((a,b)=>a+b,0),mx=Math.max(...c);
+ if(UP.includes(k))return c[+k]*+k;
+ if(k==='k3')return mx>=3?s:0;
+ if(k==='k4')return mx>=4?s:0;
+ if(k==='fh')return c.includes(3)&&c.includes(2)?25:0;
+ if(k==='ks')return [[1,2,3,4],[2,3,4,5],[3,4,5,6]].some(r=>r.every(v=>c[v]))?30:0;
+ if(k==='gs')return [[1,2,3,4,5],[2,3,4,5,6]].some(r=>r.every(v=>c[v]))?40:0;
+ if(k==='kn')return mx===5?50:0;
+ return s}
+const upper=sc=>UP.reduce((a,k)=>a+(sc[k]??0),0);
+const bonus=sc=>upper(sc)>=63?35:0;
+const total=sc=>upper(sc)+bonus(sc)+LO.reduce((a,k)=>a+(sc[k]??0),0);
+const filled=sc=>Object.keys(sc).length;
+
+function save(){try{localStorage.setItem('kniffel-v1',JSON.stringify(S))}catch(e){}}
+function dieHTML(v,cls){return `<div class="die ${cls}">${[...Array(9)].map((_,i)=>`<i class="${v&&FACES[v].includes(i)?'x':''}"></i>`).join('')}</div>`}
+
+function bonCell(sc){const u=upper(sc),all=UP.every(k=>k in sc);
+ const st=u>=63?'ok':all?'miss':'';
+ return `<div class="cell bon ${st}"><span class="l">Bonus</span><span class="v">${u>=63?'+35':all?'0':'–'}</span><span class="h">${u>=63?'geschafft':all?'verpasst':'noch '+(63-u)}</span></div>`}
+function card(p){
+ const sc=S.sc[p],mine=p===S.cur&&!S.over,canPick=mine&&S.roll>0&&!busy,el=$('c'+p);
+ el.className=`card pl${p} ${S.over?'':mine?'on':'off'}`;
+ const u=upper(sc);
+ el.innerHTML=`<div class="cells">${K.map(([k,l,h],ix)=>{
+  let cls='cell',v='';
+  if(k in sc){cls+=' done';v=sc[k];if(S.last&&S.last[0]===p&&S.last[1]===k)cls+=' last'}
+  else if(canPick){const x=calc(k,S.dice);cls+=' pot'+(x?'':' zero');v=x;if(S.sel===k)cls+=' sel'}
+  return (ix===6?bonCell(sc):'')+`<button class="${cls}" data-k="${k}" ${k in sc||!canPick?'tabindex="-1"':''}><span class="l">${l}</span><span class="v">${v}</span><span class="h">${S.sel===k&&mine?'nochmal tippen':h}</span></button>`}).join('')}</div>
+ <div class="side"><div class="name">${esc(S.names[p])}</div>${S.undo&&S.undo.cur===p&&!busy?'<button class="ub" data-u="1">Rückgängig</button>':''}<div class="tot"><small>Gesamt</small>${total(sc)}</div>
+ <div><div class="up">Oben <b>${u}</b> / 63 · Bonus <b>${bonus(sc)?'+35':UP.every(k=>k in sc)?'0':'–'}</b></div><div class="bar"><i style="width:${Math.min(100,u/63*100)}%"></i></div></div></div>`;
+}
+
+function tray(spin){
+ const p=S.cur,t=$('tray');
+ t.className=S.over?'':'p'+p;t.style.setProperty('--c',p?'var(--p1)':'var(--p0)');
+ $('who').innerHTML=`<span>${esc(S.names[p])}</span> ist dran`;
+ const r=Math.min(13,filled(S.sc[p])+1);
+ $('round').textContent=`Runde ${r} von 13`;
+ $('dice').innerHTML=S.dice.map((v,i)=>dieHTML(S.roll?v:0,(S.roll?'':'blank ')+(S.held[i]?'held ':'')+(spin&&!S.held[i]?'spin':''))).join('');
+ [...$('dice').children].forEach((d,i)=>d.dataset.i=i);
+ $('pips').innerHTML='Würfe '+[0,1,2].map(i=>`<b class="${i<3-S.roll?'':'u'}"></b>`).join('');
+ $('roll').disabled=busy||S.roll>=3;
+ $('roll').textContent=S.roll===0?'Würfeln':S.roll>=3?'Feld wählen':'Nochmal';
+ $('msg').textContent=busy?'':S.roll===0?'Tippe auf „Würfeln“':S.sel?'Nochmal auf das Feld tippen zum Eintragen':S.roll<3?'Würfel antippen zum Halten – oder ein Feld wählen':'Wähle ein Feld zum Eintragen (0 = streichen)';
+}
+
+function render(spin){$('app').classList.toggle('flat',S.flat);card(0);card(1);tray(spin);save()}
+
+function roll(){
+ if(busy||S.roll>=3||S.over)return;
+ busy=true;S.sel=null;S.undo=null;S.last=null;
+ if(S.roll===0)S.held=[0,0,0,0,0];
+ S.roll++;
+ const fin=S.dice.map((v,i)=>S.held[i]?v:1+Math.floor(Math.random()*6));
+ let n=0;pend=fin;try{localStorage.setItem('kniffel-v1',JSON.stringify({...S,dice:fin}))}catch(e){}
+ const tick=()=>{S.dice=S.dice.map((v,i)=>S.held[i]?v:1+Math.floor(Math.random()*6));
+  [...$('dice').children].forEach((d,i)=>{if(!S.held[i])d.innerHTML=dieHTML(S.dice[i],'').replace(/^<div[^>]*>|<\/div>$/g,'')});
+  if(++n<7)setTimeout(tick,70);else{S.dice=fin;pend=null;busy=false;render(false)}};
+ tray(true);[...$('dice').children].forEach(d=>d.classList.remove('blank'));
+ setTimeout(tick,70);
+}
+
+function pick(k){
+ const sc=S.sc[S.cur];
+ if(busy||S.over||S.roll===0||k in sc)return;
+ if(S.sel!==k){S.sel=k;render();return}
+ S.undo=JSON.parse(JSON.stringify({cur:S.cur,roll:S.roll,dice:S.dice,held:S.held,sc:S.sc}));
+ sc[k]=calc(k,S.dice);S.last=[S.cur,k];S.sel=null;
+ if(filled(S.sc[0])===13&&filled(S.sc[1])===13){S.over=true;render();showEnd();return}
+ S.cur=1-S.cur;S.roll=0;S.held=[0,0,0,0,0];
+ render();
+}
+
+function undo(){if(!S.undo||busy)return;Object.assign(S,S.undo);S.undo=null;S.last=null;S.sel=null;S.over=false;$('end').classList.remove('show');render()}
+
+function showEnd(){
+ const t=[total(S.sc[0]),total(S.sc[1])];
+ const txt=p=>{const me=t[p],ot=t[1-p];const h=me>ot?'Gewonnen!':me<ot?'Knapp daneben':'Unentschieden';
+  return `<h2 style="color:var(--c)">${h}</h2><div class="res">${me}</div><p>${esc(S.names[p])} · ${esc(S.names[1-p])} hat ${ot}</p>`};
+ $('e0').innerHTML=txt(0);$('e1').innerHTML=txt(1);
+ $('end').classList.toggle('flat',S.flat);$('end').classList.add('show');
+}
+
+function start(){
+ const n=[$('n0').value.trim()||'Spieler 1',$('n1').value.trim()||'Spieler 2'];
+ $('back').style.display='none';S=fresh(n,$('flat').checked);$('start').classList.remove('show');render();
+}
+
+let armNeu=0;
+$('neu').addEventListener('click',()=>{
+ if(Date.now()-armNeu<2500){armNeu=0;$('n0').value=S.names[0];$('n1').value=S.names[1];$('flat').checked=S.flat;$('back').style.display='';$('start').classList.add('show');$('start').classList.toggle('flat',S.flat);$('neu').textContent='Neues Spiel';return}
+ armNeu=Date.now();$('neu').textContent='Sicher? Nochmal tippen';setTimeout(()=>{$('neu').textContent='Neues Spiel'},2500);
+});
+$('roll').addEventListener('click',roll);
+$('eundo').addEventListener('click',undo);
+$('go').addEventListener('click',start);$('go2').addEventListener('click',start);
+$('back').addEventListener('click',()=>{$('start').classList.remove('show')});
+$('flat').addEventListener('change',e=>$('start').classList.toggle('flat',e.target.checked));
+$('again').addEventListener('click',()=>{S=fresh(S.names,S.flat);$('end').classList.remove('show');render()});
+$('dice').addEventListener('click',e=>{const d=e.target.closest('.die');if(!d||busy||S.roll===0||S.roll>=3||S.over)return;const i=+d.dataset.i;S.held[i]=S.held[i]?0:1;S.sel=null;render()});
+for(const p of[0,1])$('c'+p).addEventListener('click',e=>{if(e.target.closest('[data-u]')){undo();return}const c=e.target.closest('.cell[data-k]');if(c&&p===S.cur)pick(c.dataset.k)});
+
+function boot(d){
+ let st=d&&d.started?d:null;
+ if(!st)try{st=JSON.parse(localStorage.getItem('kniffel-v1')||'null')}catch(e){}
+ $('start').classList.add('flat');
+ if(st&&st.started&&st.sc){S=Object.assign(fresh(st.names,st.flat),st);S.sel=null;$('start').classList.remove('show');render();if(S.over)showEnd()}
+ else{S=fresh(['Spieler 1','Spieler 2'],true);S.started=false;card(0);card(1);tray(false)}
+}
+window.claude?.hot?.snapshot?.(()=>pend?{...S,dice:pend}:S);
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

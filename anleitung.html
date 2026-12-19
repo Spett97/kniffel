@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Kniffel – Anleitung</title>
+<style>
+@page{size:A4;margin:16mm 16mm 14mm}
+body{font:10.2pt/1.4 "Helvetica Neue",Arial,sans-serif;color:#1b2230;margin:0}
+h1{font-size:30pt;margin:0 0 2mm;color:#10151f}
+.lead{font-size:12pt;color:#4a5568;margin:0 0 6mm}
+h2{font-size:13.5pt;margin:5mm 0 2mm;color:#10151f;border-bottom:2px solid #ff7a50;padding-bottom:1mm}
+p{margin:0 0 2.5mm}
+ol,ul{margin:0 0 3mm;padding-left:6mm}li{margin-bottom:1.2mm}
+table{width:100%;border-collapse:collapse;margin:1mm 0 3mm;font-size:10pt}
+th,td{text-align:left;padding:1.6mm 2mm;border-bottom:1px solid #dde2ea;vertical-align:top}
+th{background:#f1f3f7}
+td:first-child{font-weight:700;width:30%}
+.box{background:#fff4ef;border-left:4px solid #ff7a50;padding:3mm 4mm;margin:3mm 0}
+.blue{background:#eef8ff;border-color:#46c2ff}
+.two{break-inside:avoid;display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+.pb{break-before:page}
+.dice{display:flex;gap:2mm;margin:1mm 0 4mm}
+.d{width:9mm;height:9mm;border-radius:2mm;background:#fbf7ef;border:1px solid #c9bfa9;box-shadow:0 1mm 0 #c9bfa9;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:1.3mm}
+.d i{width:1.6mm;height:1.6mm;border-radius:50%;background:#1b2230;margin:auto;visibility:hidden}.d i.x{visibility:visible}
+.d.h{outline:2px solid #ff7a50;outline-offset:1px}
+</style></head><body>
+<h1>Kniffel</h1>
+<p class="lead">Würfelspiel für 2 Spieler an einem iPad – ruhig, taktisch, ca. 15–20 Minuten pro Partie.</p>
+
+<div class="box"><b>Ziel:</b> In 13 Runden alle 13 Felder deines Blocks füllen und dabei mehr Punkte sammeln als dein Gegenüber.</div>
+
+<h2>Aufbau</h2>
+<ul>
+<li>Das iPad liegt <b>quer und flach zwischen euch</b>. Spieler 1 sitzt an der unteren Kante, Spieler 2 an der oberen.</li>
+<li>Jeder hat <b>seinen eigenen Block</b> auf seiner Seite – Spieler 1 orange, Spieler 2 blau. Der obere Block steht für Spieler 2 richtig herum.</li>
+<li>In der Mitte liegt die <b>Würfelschale</b>. Sie dreht sich automatisch zu dem, der gerade dran ist.</li>
+<li>Haltet ihr das iPad lieber gemeinsam aufrecht, nehmt beim Start den Haken bei „iPad liegt flach zwischen uns“ heraus – dann dreht sich nichts.</li>
+<li>Tipp: Über „Teilen → Zum Home-Bildschirm“ läuft das Spiel im Vollbild.</li>
+</ul>
+
+<h2>Bedienung (Finger oder Stift)</h2>
+<table>
+<tr><th>Was du willst</th><th>So geht’s</th></tr>
+<tr><td>Würfeln</td><td>Großer Knopf „Würfeln“ / „Nochmal“</td></tr>
+<tr><td>Würfel behalten</td><td>Würfel antippen – er hebt sich, bekommt deinen Farbrand und „gehalten“. Nochmal tippen löst ihn.</td></tr>
+<tr><td>Punkte eintragen</td><td>Feld antippen → es leuchtet auf („nochmal tippen“) → zweites Antippen trägt ein</td></tr>
+<tr><td>Vertippt?</td><td>„Rückgängig“ erscheint nach dem Eintragen in deiner Seitenspalte und holt den Eintrag zurück – solange der andere noch nicht gewürfelt hat. Nach dem allerletzten Eintrag: „Letzten Eintrag zurück“ auf dem Endbildschirm.</td></tr>
+<tr><td>Neu anfangen</td><td>„Neues Spiel“ zweimal kurz hintereinander antippen. Doch nicht? „Zurück zum Spiel“.</td></tr>
+</table>
+<p>Nach dem ersten Wurf zeigt dein Block in jedem freien Feld gestrichelt, wie viele Punkte du dort <b>jetzt</b> bekommen würdest. Graue 0 = das Feld würdest du streichen. Der Spielstand bleibt gespeichert, auch wenn die App kurz geschlossen wird.</p>
+
+<h2>Ablauf eines Zuges</h2>
+<ol>
+<li>Du hast bis zu <b>3 Würfe</b> (Punkte neben dem Knopf zeigen, wie viele noch übrig sind).</li>
+<li>Zwischen den Würfen hältst du beliebige Würfel fest; nur die anderen rollen neu. Vor dem nächsten Wurf kannst du gehaltene Würfel wieder freigeben.</li>
+<li>Spätestens nach dem dritten Wurf – gern auch früher – trägst du das Ergebnis in <b>ein freies Feld</b> ein. Danach ist der andere dran.</li>
+<li>Passt nichts, musst du trotzdem ein Feld wählen und es mit <b>0 streichen</b>.</li>
+</ol>
+<div style="break-inside:avoid"><div class="dice">
+<div class="d h"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="d h"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="d"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="d"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="d"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+<p style="color:#4a5568;font-size:9.5pt">Beispiel: Die zwei Fünfer sind gehalten (Farbrand), 3, 1 und 6 werden beim nächsten Wurf neu gewürfelt.</p></div>
+
+<h2>Die Felder</h2>
+<div class="two">
+<div>
+<p><b>Oberer Block</b></p>
+<table>
+<tr><th>Feld</th><th>Punkte</th></tr>
+<tr><td>Einser … Sechser</td><td>Summe nur dieser Augenzahl</td></tr>
+</table>
+<p>Beispiel: <b>5 5 5 2 1</b> bei „Fünfer“ = 15.</p>
+<div class="box blue"><b>Bonus +35:</b> Hast du oben zusammen mindestens <b>63</b> Punkte, gibt es 35 extra. 63 erreichst du z. B. mit jeweils drei gleichen in jedem Feld. Das Feld „Bonus“ direkt nach den Sechsern zeigt, wie viele Punkte noch fehlen, und wird farbig, sobald du ihn hast. Sind alle sechs Felder gefüllt und es reicht nicht, steht dort „0 – verpasst“. Zusätzlich zeigt der Balken in deiner Seitenspalte den Fortschritt.</div>
+</div>
+<div>
+<p><b>Unterer Block</b></p>
+<table>
+<tr><th>Feld</th><th>Bedingung → Punkte</th></tr>
+<tr><td>3er-Pasch</td><td>min. 3 gleiche → Summe aller Würfel</td></tr>
+<tr><td>4er-Pasch</td><td>min. 4 gleiche → Summe aller Würfel</td></tr>
+<tr><td>Full House</td><td>3 gleiche + 2 gleiche → 25</td></tr>
+<tr><td>Kl. Straße</td><td>4 in Folge (1-2-3-4, 2-3-4-5, 3-4-5-6) → 30</td></tr>
+<tr><td>Gr. Straße</td><td>5 in Folge (1–5 oder 2–6) → 40</td></tr>
+<tr><td>Kniffel</td><td>5 gleiche → 50</td></tr>
+<tr><td>Chance</td><td>immer → Summe aller Würfel</td></tr>
+</table>
+</div>
+</div>
+
+<h2>Spielende</h2>
+<p>Nach 13 Runden sind beide Blöcke voll. Es zählt: <b>oberer Block + Bonus + unterer Block</b>. Wer mehr hat, gewinnt – das Ergebnis erscheint für beide Seiten richtig herum. „Revanche“ startet sofort eine neue Partie mit denselben Namen.</p>
+
+<h2>Hausregeln in dieser Version</h2>
+<ul>
+<li>Ein Kniffel (5 gleiche) zählt <b>nicht</b> als Full House oder Straße.</li>
+<li>Es gibt keinen Extra-Bonus für einen zweiten Kniffel. Würfelst du erneut 5 gleiche, trägst du ihn wie jeden anderen Wurf in ein freies Feld ein (z. B. 4er-Pasch oder oben).</li>
+<li>Spieler 1 beginnt immer.</li>
+</ul>
+
+<h2>Taktik-Tipps</h2>
+<ul>
+<li><b>Bonus zuerst im Blick:</b> 35 Punkte sind viel. Bei Fünfern und Sechsern lohnt es sich, auf drei oder mehr gleiche zu gehen.</li>
+<li><b>Chance als Rettungsnetz:</b> Nicht zu früh verbrauchen – sie fängt einen verkorksten Zug später auf.</li>
+<li><b>Lieber streichen als verschenken:</b> Ein schwerer Kniffel-Versuch kurz vor Schluss? Streiche notfalls „Kniffel“ statt eines Feldes, das noch sicher Punkte bringen kann – z. B. Einser.</li>
+<li><b>Kleine Straße:</b> Mit 3-4 in der Hand ist die Chance am größten, weil 1-2, 2-5 oder 5-6 passen.</li>
+</ul>
+<script>
+const F={1:[4],2:[2,6],3:[2,4,6],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+[5,5,3,1,6].forEach((v,j)=>document.querySelectorAll('.dice .d')[j].querySelectorAll('i').forEach((e,i)=>F[v].includes(i)&&e.classList.add('x')));
+</script>
+</body></html>
